@@ -372,7 +372,7 @@ def init_session_state() -> None:
         "task_history":       [],
 
         # Config
-        "api_key":    os.environ.get("ANTHROPIC_API_KEY", ""),
+        "api_key":    (st.secrets.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_API_KEY", "")),
         "model":      "claude-sonnet-4-6",
         "last_error": None,
     }
